@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Gutschein für Ben</title>
-<meta name="claude:search" content="Ein persönlicher Weihnachtsgutschein über zwölf Monate Claude Pro, gestaltet als Geschenkkarte mit Schleife auf warmem Terrakotta-Grund. Darunter stehen ein Brief der Eltern und drei Schritte zum Einlösen. Gedacht zum Öffnen per NFC-Münze auf dem Handy, ähnlich einer digitalen Geschenkkarte.">
+<meta name="claude:search" content="Ein persönlicher Weihnachtsgutschein über zwölf Monate Claude Pro, gestaltet als Geschenkkarte mit Schleife auf warmem Terrakotta-Grund. Darunter stehen ein Brief der Eltern, eine kleine Chat-Kostprobe zum Antippen mit vorbereiteten Antworten zu Flugzeugen, Mechanik, Trading und Python, und drei Schritte zum Einlösen. Gedacht zum Öffnen per NFC-Münze auf dem Handy, ähnlich einer digitalen Geschenkkarte.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -70,6 +70,41 @@ main{max-width:720px;margin:0 auto;padding:clamp(40px,7vw,80px) max(5vw,16px) 48
 </section>
 
 <style>
+.demo{background:var(--card);border-radius:22px;margin-top:22px;padding:clamp(22px,5vw,36px)}
+.demo h2{font-size:clamp(24px,4.6vw,30px)}
+.demo .hint{color:var(--soft);margin:6px 0 20px;font-size:15px}
+.log{display:grid;gap:14px;margin-bottom:18px}
+.row{display:grid;gap:3px;justify-items:start}
+.row.u{justify-items:end}
+.who{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.msg{max-width:94%;padding:12px 16px;border-radius:16px;font-size:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.row.c .msg{background:light-dark(#f6efe9,#332a26);border-top-left-radius:4px}
+.row.u .msg{background:light-dark(#f4d8cb,#5a2c1d);border-top-right-radius:4px}
+.msg code{display:block;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#1f1b18;color:#f4ede8;padding:10px 12px;border-radius:10px;margin:8px 0 2px;overflow-x:auto;white-space:pre;overflow-wrap:normal}
+.dots{display:inline-flex;gap:5px;padding:4px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:blink 1s infinite}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15px "DM Sans",system-ui,sans-serif;min-height:44px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.chips button:hover:not(:disabled){border-color:#c96442}
+.chips button:disabled{opacity:.4;cursor:default}
+.chips button.final{background:#ad4f2d;border-color:#ad4f2d;color:#fff}
+.chips button:focus-visible{outline:3px solid #c96442;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<section class="demo" aria-label="Kleine Kostprobe">
+  <h2>Kleine Kostprobe</h2>
+  <p class="hint">Tipp eine Frage an. Die Antworten hier haben wir vorbereitet, die echten bekommst du ab Weihnachten.</p>
+  <div class="log" id="log">
+    <div class="row c"><span class="who">Claude</span><div class="msg">Hallo Ben! Ab Weihnachten bin ich ein Jahr lang dein Denkpartner. Such dir eine Frage aus:</div></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="sr" id="live" aria-live="polite"></p>
+</section>
+
+<style>
 .how{color:var(--on);margin-top:48px}
 .how h2{font-size:clamp(26px,5vw,34px);margin-bottom:22px}
 .how ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -89,5 +124,53 @@ main{max-width:720px;margin:0 auto;padding:clamp(40px,7vw,80px) max(5vw,16px) 48
 </section>
 
 </main>
+<script>
+{
+  const QA=[
+    {q:'Wie fliegt ein Flugzeug eigentlich?',a:[{t:'Der Flügel lenkt die anströmende Luft nach unten ab. Nach Newtons drittem Gesetz drückt die Luft den Flügel im Gegenzug nach oben: Das ist der Auftrieb.\n\nWie viel, hängt von Profil, Anstellwinkel und Tempo ab: F = ½ · ρ · v² · A · c_A. Doppelte Geschwindigkeit heißt also vierfacher Auftrieb.'}]},
+    {q:'Wofür brauche ich den Satz von Steiner?',a:[{t:'Er verschiebt ein Trägheitsmoment auf eine parallele Achse: J = J_S + m · d². J_S gilt für die Achse durch den Schwerpunkt, d ist der Abstand der beiden Achsen.\n\nBeispiel: Ein Stab lässt sich um sein Ende viermal schwerer drehen als um seine Mitte, denn m·L²/3 ist viermal so groß wie m·L²/12.'}]},
+    {q:'Was steckt hinter der Kelly-Formel?',a:[{t:'Sie berechnet, welchen Anteil deines Kapitals du pro Trade riskieren müsstest, damit es langfristig am schnellsten wächst: f* = p − (1 − p) / b. Dabei ist p die Trefferquote und b das Verhältnis von durchschnittlichem Gewinn zu durchschnittlichem Verlust.\n\nBeispiel: 40 % Treffer, Gewinne doppelt so groß wie Verluste: f* = 0,4 − 0,6 / 2 = 0,1, also 10 %. Die Strategie ist profitabel, obwohl du öfter verlierst als gewinnst.\n\nIn der Praxis setzen viele nur einen Bruchteil ein, etwa Half-Kelly. p und b sind nur Schätzungen, und der volle Kelly-Einsatz bringt heftige Schwankungen.'}]},
+    {q:'Zeig mir einen gleitenden Durchschnitt in Python',a:[{t:'Klar! So geht der einfache gleitende Durchschnitt (SMA), p sind die Kurse, n ist die Fensterlänge:'},{c:'def sma(p, n):\n  return [sum(p[i-n:i])/n\n    for i in range(n,len(p)+1)]\n\nprint(sma([1,2,3,4,5], 3))\n# [2.0, 3.0, 4.0]'},{t:'Wenn du willst, bauen wir daraus später ein ganzes Backtesting.'}]},
+    {q:'Wann kann ich loslegen?',f:1,a:[{t:'Ab Weihnachten 2026! Leg dir ein Konto auf claude.ai an und sag Mama und Papa Bescheid, dann schaltet ihr Claude Pro zusammen frei.\n\nFrohe Weihnachten, Ben!'}]}
+  ];
+  const log=document.getElementById('log'),chips=document.getElementById('chips'),live=document.getElementById('live');
+  const start=log.innerHTML;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let asked=new Set();
+  const row=(cls,who)=>{const r=document.createElement('div');r.className='row '+cls;const w=document.createElement('span');w.className='who';w.textContent=who;const m=document.createElement('div');m.className='msg';r.append(w,m);log.appendChild(r);return m};
+  const seen=el=>{try{el.scrollIntoView({block:'nearest',behavior:rm?'auto':'smooth'})}catch(e){}};
+  function render(){
+    chips.innerHTML='';
+    const left=QA.filter((x,i)=>!asked.has(i));
+    if(!left.length){const b=document.createElement('button');b.type='button';b.textContent='Nochmal von vorn';b.onclick=()=>{asked=new Set();log.innerHTML=start;live.textContent='';render()};chips.appendChild(b);return}
+    QA.forEach((x,i)=>{if(asked.has(i))return;const b=document.createElement('button');b.type='button';b.textContent=x.q;if(x.f)b.className='final';b.onclick=()=>ask(i);chips.appendChild(b)});
+  }
+  function ask(i){
+    asked.add(i);[...chips.querySelectorAll('button')].forEach(b=>b.disabled=true);
+    const x=QA[i];row('u','Ben').textContent=x.q;
+    const m=row('c','Claude');m.setAttribute('aria-hidden','true');
+    m.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';seen(m.parentNode);
+    const full=x.a.map(s=>s.t||s.c).join('\n');
+    const done=()=>{m.removeAttribute('aria-hidden');live.textContent=full;seen(m.parentNode);render()};
+    setTimeout(()=>{
+      m.textContent='';
+      if(rm){x.a.forEach((s,k)=>{if(s.c){const c=document.createElement('code');c.textContent=s.c;m.appendChild(c)}else m.appendChild(document.createTextNode(s.t))});done();return}
+      const caret=document.createElement('span');caret.className='caret';
+      let k=0;
+      const next=()=>{
+        if(k>=x.a.length){caret.remove();done();return}
+        const s=x.a[k];let el;
+        if(s.c){el=document.createElement('code');m.insertBefore(el,caret.parentNode===m?caret:null)}
+        else{el=document.createTextNode('');m.insertBefore(el,caret.parentNode===m?caret:null)}
+        if(!caret.parentNode)m.appendChild(caret);
+        const txt=s.t||s.c;let n=0;const step=s.c?4:2;
+        const t=setInterval(()=>{n=Math.min(txt.length,n+step);if(s.c)el.textContent=txt.slice(0,n);else el.nodeValue=txt.slice(0,n);if(n>=txt.length){clearInterval(t);k++;next()}},16);
+      };
+      next();
+    },rm?0:650);
+  }
+  render();
+}
+</script>
 </body>
 </html>
